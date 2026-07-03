@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Vote for Star Employee — Entrance</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts & Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- html5-qrcode Library CDN -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" type="text/javascript"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            transition: all 0.2s ease;
+        }
+
+        @keyframes scanLine {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(210px); opacity: 1; }
+        }
+        .scanner-laser {
+            animation: scanLine 2s infinite linear;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-slate-50 to-blue-50 text-slate-900 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- MAIN HEADER -->
+    <header class="text-center space-y-3 mb-8 max-w-lg">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-600 rounded-full font-semibold text-xs uppercase tracking-wider shadow-sm border border-indigo-100">
+            <span class="material-symbols-outlined text-[16px] animate-pulse">star</span>
+            Annual Star Voting Portal
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight">
+            Vote for your <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-blue-600">Star Employee</span>
+        </h1>
+        <p class="text-slate-500 text-sm md:text-base px-2">
+            Cast your vote to support outstanding service. Select one of the entry options below to identify your employee.
+        </p>
+    </header>
+
+    <!-- TWO-OPTION GATEWAY CARD -->
+    <main class="w-full max-w-4xl bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 p-6 md:p-10">
+
+        <div class="flex flex-col md:flex-row items-stretch justify-center relative">
+
+            <!-- OPTION 1: QR CODE SCANNER (LEFT) -->
+            <div class="w-full md:w-1/2 flex flex-col items-center justify-center p-4 md:p-6 text-center space-y-6">
+
+                <div id="scanner-init" class="flex flex-col items-center space-y-6 w-full">
+                    <div class="p-6 bg-indigo-50 text-indigo-600 rounded-2xl shadow-inner border border-indigo-100/50">
+                        <span class="material-symbols-outlined text-6xl">qr_code_scanner</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-xl font-bold text-slate-800">Option 1: Scan QR Code</h3>
+                        <p class="text-slate-500 text-xs md:text-sm max-w-xs mx-auto">
+                            Scan the QR code printed on the employee badge using your device's rear camera.
+                        </p>
+                    </div>
+                    <button
+                        id="start-camera-btn"
+                        class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold rounded-2xl text-sm shadow-md transition-all flex items-center justify-center gap-2 group w-full max-w-xs"
+                    >
+                        <span class="material-symbols-outlined text-lg">videocam</span>
+                        <span>Scan QR Code</span>
+                    </button>
+                </div>
+
+                <div id="scanner-active" class="hidden flex flex-col items-center space-y-4 w-full">
+                    <div class="relative w-64 h-64 mx-auto bg-slate-950 rounded-2xl overflow-hidden border-4 border-white shadow-xl flex items-center justify-center">
+                        <div class="absolute top-4 left-4 w-6 h-6 border-t-4 border-l-4 border-indigo-500 rounded-tl"></div>
+                        <div class="absolute top-4 right-4 w-6 h-6 border-t-4 border-r-4 border-indigo-500 rounded-tr"></div>
+                        <div class="absolute bottom-4 left-4 w-6 h-6 border-b-4 border-l-4 border-indigo-500 rounded-bl"></div>
+                        <div class="absolute bottom-4 right-4 w-6 h-6 border-b-4 border-r-4 border-indigo-500 rounded-br"></div>
+
+                        <div class="absolute top-6 left-6 right-6 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent shadow-[0_0_10px_#6366f1] scanner-laser z-20"></div>
+
+                        <div id="reader" class="w-full h-full object-cover z-10"></div>
+                    </div>
+
+                    <p class="text-xs font-semibold text-indigo-600 animate-pulse uppercase tracking-wider">Align QR Code Inside Box</p>
+
+                    <button
+                        id="stop-camera-btn"
+                        class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-600 font-semibold rounded-xl text-xs transition-all flex items-center justify-center gap-1.5"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">close</span>
+                        <span>Cancel Scan</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- STYLISH 'OR' DIVIDER -->
+            <div class="flex md:flex-col items-center justify-center my-8 md:my-0 md:mx-8 relative z-10 w-full md:w-auto">
+                <div class="h-px w-full md:w-px md:h-64 bg-slate-200"></div>
+                <div class="absolute bg-white px-4 py-2 border border-slate-200 rounded-full text-xs font-bold text-slate-400 shadow-sm uppercase tracking-wider">OR</div>
+            </div>
+
+            <!-- OPTION 2: MANUAL ID ENTRY (RIGHT) -->
+            <div class="w-full md:w-1/2 flex flex-col items-center justify-center p-4 md:p-6 text-center space-y-6">
+
+                <div class="p-6 bg-blue-50 text-blue-600 rounded-2xl shadow-inner border border-blue-100/50">
+                    <span class="material-symbols-outlined text-6xl">badge</span>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-xl font-bold text-slate-800">Option 2: Enter Manually</h3>
+                    <p class="text-slate-500 text-xs md:text-sm max-w-xs mx-auto">
+                        Type the numerical employee identification code into the input field below to cast your vote.
+                    </p>
+                </div>
+
+                <form id="manual-form" class="space-y-4 w-full max-w-xs">
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">pin</span>
+                        <input
+                            type="text"
+                            id="employee-id-input"
+                            inputmode="numeric"
+                            class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-2xl text-sm font-medium transition-all placeholder:text-slate-400 shadow-inner"
+                            placeholder="Employee ID Code"
+                            required
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        class="px-8 py-3.5 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold rounded-2xl text-sm shadow-md transition-all flex items-center justify-center gap-2 group w-full"
+                    >
+                        <span>Proceed to Vote</span>
+                        <span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1">arrow_forward</span>
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!--
+      DEV NOTE (remove this comment block before going live, keep for local testing):
+      Employee IDs come from the `employees` table's auto-increment column
+      (1: David, 2: Sarah Jenkins, 3: Michael Chang, 4: Emily Rodriguez,
+      5: James Wilson, 6: Aaliyah Patel). A public cheat sheet used to be
+      printed on this page; it's been removed from the live UI because it
+      exposed valid employee IDs to anyone visiting the page.
+    -->
+
+    <!-- GLOBAL FEEDBACK CARDS (DOCKABLE NOTIFICATIONS) -->
+    <div id="status-card" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-xs bg-slate-900 text-white rounded-2xl shadow-2xl p-4 flex items-center gap-3 border border-slate-800 hidden transition-all duration-300">
+        <span id="status-icon" class="material-symbols-outlined text-2xl"></span>
+        <div class="flex-grow">
+            <p id="status-text" class="text-xs font-semibold leading-tight"></p>
+        </div>
+    </div>
+
+    <script>
+        // NOTE: this list only powers instant client-side feedback (so the
+        // user doesn't wait on a round trip for an obviously bad code).
+        // The server independently re-validates the ID in vote.php — never
+        // rely on this array for actual access control.
+        // IDs match the `employees` table's auto-increment column.
+        const validEmployeeIds = ["1", "2", "3", "4", "5", "6"];
+
+        let qrScannerInstance = null;
+        let isScanning = false;
+        let hasScanned = false; // guards against multiple decode callbacks firing before stop() resolves
+
+        const startCameraBtn = document.getElementById('start-camera-btn');
+        const stopCameraBtn = document.getElementById('stop-camera-btn');
+        const scannerInitView = document.getElementById('scanner-init');
+        const scannerActiveView = document.getElementById('scanner-active');
+        const manualForm = document.getElementById('manual-form');
+        const employeeIdInput = document.getElementById('employee-id-input');
+
+        const statusCard = document.getElementById('status-card');
+        const statusIcon = document.getElementById('status-icon');
+        const statusText = document.getElementById('status-text');
+
+        function displayToast(message, isSuccess = false) {
+            statusCard.classList.remove('hidden', 'bg-red-500', 'bg-emerald-500', 'bg-slate-900');
+
+            if (isSuccess) {
+                statusCard.classList.add('bg-emerald-500');
+                statusIcon.textContent = "check_circle";
+            } else {
+                statusCard.classList.add('bg-red-500');
+                statusIcon.textContent = "error";
+            }
+            statusIcon.className = "material-symbols-outlined text-2xl text-white";
+            statusText.textContent = message;
+
+            statusCard.style.transform = "translate(-50%, -10px)";
+            setTimeout(() => {
+                statusCard.style.transform = "translate(-50%, 0px)";
+                statusCard.classList.add('hidden');
+            }, 4000);
+        }
+
+        function validateAndRedirect(scannedId) {
+            const sanitizedId = scannedId.trim();
+
+            if (!sanitizedId) {
+                displayToast("ID cannot be empty.");
+                return;
+            }
+
+            if (validEmployeeIds.includes(sanitizedId)) {
+                displayToast(`Identity verified successfully! Routing to voting form...`, true);
+
+                if (qrScannerInstance && isScanning) {
+                    isScanning = false;
+                    qrScannerInstance.stop().catch(err => console.warn("Scanner shutdown error:", err));
+                }
+
+                setTimeout(() => {
+                    window.location.href = `vote.php?id=${encodeURIComponent(sanitizedId)}`;
+                }, 1000);
+            } else {
+                displayToast(`ID Code "${sanitizedId}" not recognized. Please check the badge or enter it manually.`);
+            }
+        }
+
+        function activateQrScanner() {
+            scannerInitView.classList.add('hidden');
+            scannerActiveView.classList.remove('hidden');
+            hasScanned = false;
+
+            qrScannerInstance = new Html5Qrcode("reader");
+
+            const qrConfig = {
+                fps: 15,
+                qrbox: { width: 220, height: 220 }
+            };
+
+            qrScannerInstance.start(
+                { facingMode: "environment" },
+                qrConfig,
+                (decodedText) => {
+                    if (hasScanned) return; // ignore repeat decodes while stop() is still in flight
+                    hasScanned = true;
+                    validateAndRedirect(decodedText);
+                },
+                () => { /* per-frame scan misses are expected; suppressed to avoid console spam */ }
+            ).then(() => {
+                isScanning = true;
+            }).catch(err => {
+                console.error("Camera access failed:", err);
+                displayToast("Camera access was denied or is unavailable. Please type ID manually.");
+                isScanning = false;
+                qrScannerInstance = null;
+                scannerInitView.classList.remove('hidden');
+                scannerActiveView.classList.add('hidden');
+            });
+        }
+
+        function deactivateQrScanner() {
+            if (qrScannerInstance && isScanning) {
+                isScanning = false;
+                qrScannerInstance.stop()
+                    .catch(err => console.warn("Failed to stop scanner instance:", err))
+                    .finally(() => {
+                        qrScannerInstance = null;
+                        scannerInitView.classList.remove('hidden');
+                        scannerActiveView.classList.add('hidden');
+                    });
+            } else {
+                qrScannerInstance = null;
+                scannerInitView.classList.remove('hidden');
+                scannerActiveView.classList.add('hidden');
+            }
+        }
+
+        startCameraBtn.addEventListener('click', activateQrScanner);
+        stopCameraBtn.addEventListener('click', deactivateQrScanner);
+
+        manualForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            validateAndRedirect(employeeIdInput.value);
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (qrScannerInstance && isScanning) {
+                qrScannerInstance.stop().catch(err => console.warn(err));
+            }
+        });
+    </script>
+</body>
+</html>
